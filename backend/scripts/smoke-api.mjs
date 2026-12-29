@@ -45,18 +45,7 @@ r = await user.req('GET', '/destinations?experience=Beach&hidden=1'); check('exp
 r = await user.req('POST', `/wishlist/${sigiriya.id}`); check('wishlist add', r.status === 201 && r.data.saved === true);
 r = await user.req('GET', '/wishlist'); check('wishlist persists', r.data.items.some((d) => d.id === sigiriya.id));
 
-r = await user.req('POST', '/trips', { name: 'Smoke Hill Trip', startDate: '2027-02-01', endDate: '2027-02-03', notes: 'Test notes' });
-const trip = r.data.trip; check('trip create has 3 days', r.status === 201 && trip.days.length === 3, JSON.stringify(r.data));
-r = await user.req('POST', `/trips/${trip.id}/days/1/items`, { destinationId: ella.id, notes: 'Morning train' }); check('add stop day 1', r.status === 201 && r.data.trip.days[0].items.length === 1);
-r = await user.req('POST', `/trips/${trip.id}/days/1/items`, { destinationId: ella.id }); check('duplicate stop on same day blocked', r.status === 409);
-r = await user.req('POST', `/trips/${trip.id}/days/1/items`, { destinationId: sigiriya.id }); const trip2 = r.data.trip; check('second stop added', trip2.days[0].items.length === 2);
-const [i1, i2] = trip2.days[0].items;
-r = await user.req('POST', `/trips/${trip.id}/reorder`, { dayNumber: 1, itemIds: [i2.id, i1.id] }); check('reorder stops', r.data.trip.days[0].items[0].id === i2.id);
-r = await user.req('PATCH', `/trips/${trip.id}/items/${i1.id}`, { dayNumber: 2, notes: 'Moved note' }); check('move stop to day 2 + note', r.data.trip.days[1].items[0].destination.slug === 'ella' && r.data.trip.days[1].items[0].notes === 'Moved note');
-r = await user.req('PUT', `/trips/${trip.id}`, { name: 'Smoke Hill Trip', startDate: '2027-02-01', endDate: '2027-02-01', notes: '' }); check('shortening trip with later plans blocked', r.status === 409);
-r = await user.req('PUT', `/trips/${trip.id}`, { name: 'Smoke Hill Trip Extended', startDate: '2027-02-01', endDate: '2027-02-05', notes: 'Longer' }); check('extend trip adds days', r.data.trip.days.length === 5 && r.data.trip.name.includes('Extended'));
 const other = new Client(); await other.req('POST', '/auth/register', { name: 'Other User', email: `other_${Date.now()}@example.com`, password: 'Traveler123' });
-check('another user cannot read trip', (await other.req('GET', `/trips/${trip.id}`)).status === 404);
 check('another user cannot read wishlist item mutation? wishlist empty', (await other.req('GET', '/wishlist')).data.items.length === 0);
 
 // Reviews
@@ -115,10 +104,9 @@ check('delete article', (await admin.req('DELETE', `/admin/articles/${artId}`)).
 
 // Cleanup + security checks
 check('delete own review', (await user.req('DELETE', `/reviews/${reviewId}`)).status === 200);
-check('delete trip', (await user.req('DELETE', `/trips/${trip.id}`)).status === 200);
 check('wishlist remove', (await user.req('DELETE', `/wishlist/${sigiriya.id}`)).status === 200);
-check('cross-origin write rejected', (await user.req('POST', '/trips', { name: 'Evil', startDate: '2027-01-01', endDate: '2027-01-02' }, { Origin: 'https://evil.example' })).status === 403);
-check('unauthenticated private route blocked', (await new Client().req('GET', '/trips')).status === 401);
+check('cross-origin write rejected', (await user.req('POST', `/wishlist/${sigiriya.id}`, {}, { Origin: 'https://evil.example' })).status === 403);
+check('unauthenticated private route blocked', (await new Client().req('GET', '/wishlist')).status === 401);
 r = await user.req('POST', '/auth/logout'); check('logout', r.status === 200);
 check('session revoked after logout', (await user.req('GET', '/auth/me')).data.user === null);
 

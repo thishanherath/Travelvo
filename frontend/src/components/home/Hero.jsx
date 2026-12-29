@@ -5,8 +5,21 @@ import { ArrowRight, Compass, Map, MapPin, Search, Star, TrendingUp } from 'luci
 import { SmartImage } from '../ui';
 import { formatLKR } from '../../lib/api';
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.11, delayChildren: 0.25 } } };
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.11, delayChildren: 0.18 } } };
 const rise = { hidden: { opacity: 0, y: 34 }, show: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] } } };
+
+const LINE_1_WORDS = ['Every', 'Journey', 'Has', 'a', 'Story.'];
+const LINE_2_WORDS = ['Discover', 'Yours', 'in'];
+
+const wordReveal = (delay, reduce) => ({
+  hidden: reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: '115%', filter: 'blur(6px)' },
+  show: {
+    opacity: 1,
+    y: '0%',
+    filter: 'blur(0px)',
+    transition: { duration: reduce ? 0 : 0.78, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }
+  }
+});
 
 export default function Hero({ featured = [], stats }) {
   const ref = useRef(null);
@@ -54,16 +67,58 @@ export default function Hero({ featured = [], stats }) {
             <span className="inline-block h-px w-9 bg-gold" /> Explore the Pearl of the Indian Ocean
           </motion.p>
 
-          <h1 className="mt-5 font-display text-[clamp(2.65rem,6.2vw,5.5rem)] leading-[0.98] font-extrabold tracking-[-0.045em] text-white">
-            <span className="block overflow-hidden pb-1"><motion.span variants={rise} className="block">Every Journey Has a Story.</motion.span></span>
-            <span className="block overflow-hidden pb-3">
-              <motion.span variants={rise} className="block">
-                Discover Yours in{' '}
-                <span className="relative inline-block text-gold-light">
-                  Sri Lanka.
-                  <svg className="absolute -bottom-1 left-0 h-3 w-full text-gold/60 sm:h-4" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C70 2 180 2 297 8" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" /></svg>
+          <h1 className="mt-5 font-display text-[clamp(2.65rem,6.2vw,5.5rem)] leading-[1.02] font-extrabold tracking-[-0.045em] text-white">
+            <span className="flex flex-wrap gap-x-[0.26em] pb-1">
+              {LINE_1_WORDS.map((word, i) => (
+                <span key={word} className="inline-block overflow-hidden py-0.5">
+                  <motion.span
+                    variants={wordReveal(0.18 + i * 0.075, reduce)}
+                    initial="hidden"
+                    animate="show"
+                    className="inline-block will-change-transform"
+                  >
+                    {word}
+                  </motion.span>
                 </span>
-              </motion.span>
+              ))}
+            </span>
+            <span className="flex flex-wrap items-baseline gap-x-[0.26em] pb-3">
+              {LINE_2_WORDS.map((word, i) => (
+                <span key={word} className="inline-block overflow-hidden py-0.5">
+                  <motion.span
+                    variants={wordReveal(0.58 + i * 0.08, reduce)}
+                    initial="hidden"
+                    animate="show"
+                    className="inline-block will-change-transform"
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
+              <span className="relative inline-block overflow-visible py-0.5 text-gold-light">
+                <span className="inline-block overflow-hidden align-bottom">
+                  <motion.span
+                    initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: '115%', scale: 0.96, filter: 'blur(6px)' }}
+                    animate={{ opacity: 1, y: '0%', scale: 1, filter: 'blur(0px)' }}
+                    transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.86, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-block will-change-transform drop-shadow-[0_6px_28px_rgba(226,200,147,0.35)]"
+                  >
+                    Sri Lanka.
+                  </motion.span>
+                </span>
+                <svg className="pointer-events-none absolute -bottom-1 left-0 h-3 w-full text-gold/80 sm:h-4" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true">
+                  <motion.path
+                    d="M3 10C70 2 180 2 297 8"
+                    stroke="currentColor"
+                    strokeWidth="3.2"
+                    fill="none"
+                    strokeLinecap="round"
+                    initial={{ pathLength: reduce ? 1 : 0, opacity: reduce ? 1 : 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: reduce ? 0 : 0.95, delay: reduce ? 0 : 1.15, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                </svg>
+              </span>
             </span>
           </h1>
 

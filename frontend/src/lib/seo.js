@@ -13,7 +13,7 @@ function setMeta(selector, attr, value) {
 
 export function usePageMeta(title, description, image = '/images/hero.webp') {
   useEffect(() => {
-    const full = title ? `${title} — LankaExplore` : 'LankaExplore — Discover Sri Lanka Beyond the Ordinary';
+    const full = title ? `${title} — Travelvo Sri Lanka` : 'Travelvo Sri Lanka — Discover Sri Lanka Beyond the Ordinary';
     document.title = full;
     if (description) {
       setMeta('meta[name="description"]', 'content', description);

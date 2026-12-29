@@ -4,9 +4,8 @@ import Logo from './Logo';
 
 const explore = [
   { label: 'Explore Places', to: '/explore' },
-  { label: 'All Destinations', to: '/destinations' },
   { label: 'Interactive Map', to: '/map' },
-  { label: 'Travel Planner', to: '/planner' },
+  { label: 'Curated Trails', to: '/trails' },
   { label: 'Travel Stories', to: '/stories' }
 ];
 const experiences = [
@@ -41,9 +40,9 @@ export default function Footer() {
             </p>
             <div className="mt-6 flex items-center gap-2.5">
               {[
-                { Icon: Instagram, href: 'https://www.instagram.com/', label: 'LankaExplore on Instagram' },
-                { Icon: Facebook, href: 'https://www.facebook.com/', label: 'LankaExplore on Facebook' },
-                { Icon: Youtube, href: 'https://www.youtube.com/', label: 'LankaExplore on YouTube' }
+                { Icon: Instagram, href: 'https://www.instagram.com/', label: 'Travelvo Sri Lanka on Instagram' },
+                { Icon: Facebook, href: 'https://www.facebook.com/', label: 'Travelvo Sri Lanka on Facebook' },
+                { Icon: Youtube, href: 'https://www.youtube.com/', label: 'Travelvo Sri Lanka on YouTube' }
               ].map(({ Icon, href, label }) => (
                 <a key={label} href={href} target="_blank" rel="noreferrer noopener" aria-label={label} className="grid h-10 w-10 place-items-center rounded-full border border-white/12 bg-white/5 text-white/75 transition hover:border-gold/50 hover:bg-gold hover:text-forest">
                   <Icon size={17} />
@@ -72,7 +71,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} LankaExplore. Made with care for travellers and the island.</p>
+          <p>© {new Date().getFullYear()} Travelvo Sri Lanka. Made with care for travellers and the island.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>English (Sri Lanka)</span>
             <Link to="/about" className="inline-flex items-center gap-1 transition hover:text-white">Our story <ArrowUpRight size={12} /></Link>

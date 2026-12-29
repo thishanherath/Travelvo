@@ -43,7 +43,7 @@ export async function connectDb({ uri = process.env.MONGODB_URI, dbName = proces
 // Connection settings tuned for MongoDB Atlas (including the free M0 tier).
 function atlasClientOptions() {
   return {
-    appName: 'LankaExplore',
+    appName: 'Travelvo Sri Lanka',
     retryWrites: true,
     w: 'majority',
     maxPoolSize: 10,
@@ -143,9 +143,6 @@ async function ensureIndexes(database) {
     database.collection('reviews').createIndex({ destination_id: 1, user_id: 1 }, { unique: true }),
     database.collection('reviews').createIndex({ status: 1 }),
     database.collection('wishlists').createIndex({ user_id: 1, destination_id: 1 }, { unique: true }),
-    database.collection('trips').createIndex({ user_id: 1 }),
-    database.collection('trip_days').createIndex({ trip_id: 1, day_number: 1 }, { unique: true }),
-    database.collection('trip_items').createIndex({ trip_day_id: 1, position: 1 }),
     database.collection('travel_articles').createIndex({ slug: 1 }, { unique: true }),
     database.collection('uploaded_images').createIndex({ id: 1 }, { unique: true })
   ]);
@@ -202,7 +199,7 @@ async function seedIfNeeded(database) {
     const id = await nextId('travel_articles');
     await database.collection('travel_articles').insertOne({
       id, slug: a.slug, title: a.title, excerpt: a.excerpt, content: a.content, image_url: a.image,
-      author_name: 'LankaExplore Editorial', category: a.category, read_time: a.readTime, published: 1,
+      author_name: 'Travelvo Sri Lanka Editorial', category: a.category, read_time: a.readTime, published: 1,
       created_at: a.createdAt || ts, updated_at: ts
     });
   }
@@ -210,7 +207,7 @@ async function seedIfNeeded(database) {
 }
 
 async function ensureCounters(database) {
-  const names = ['users', 'categories', 'provinces', 'districts', 'destinations', 'reviews', 'trips', 'trip_days', 'trip_items', 'travel_articles'];
+  const names = ['users', 'categories', 'provinces', 'districts', 'destinations', 'reviews', 'travel_articles'];
   for (const name of names) {
     const top = await database.collection(name).find({ id: { $type: 'number' } }).sort({ id: -1 }).limit(1).toArray();
     if (top[0]) {
@@ -233,7 +230,7 @@ async function ensureAdmin(database) {
   const id = await nextId('users');
   const ts = now();
   await database.collection('users').insertOne({
-    id, name: 'LankaExplore Admin', email, password_hash: hash, password_salt: salt,
+    id, name: 'Travelvo Sri Lanka Admin', email, password_hash: hash, password_salt: salt,
     role: 'admin', status: 'active', avatar_url: null, bio: 'Platform administrator', created_at: ts, updated_at: ts
   });
 }

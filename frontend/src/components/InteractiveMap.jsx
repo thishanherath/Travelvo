@@ -25,7 +25,7 @@ function markerIcon(categorySlug, active = false) {
   });
 }
 
-export default function InteractiveMap({ destinations = [], className = '', heightClass = 'h-[420px] sm:h-[540px]', scrollZoom = true }) {
+export default function InteractiveMap({ destinations = [], showRoute = false, className = '', heightClass = 'h-[420px] sm:h-[540px]', scrollZoom = true }) {
   const mapEl = useRef(null);
   const mapRef = useRef(null);
   const layerRef = useRef(null);
@@ -70,6 +70,12 @@ export default function InteractiveMap({ destinations = [], className = '', heig
       marker.addTo(layer);
       markersRef.current.set(d.id, marker);
     });
+    if (showRoute && valid.length > 1) {
+      L.polyline(
+        valid.map((d) => [Number(d.latitude), Number(d.longitude)]),
+        { color: '#C7A76C', weight: 3.5, opacity: 0.9, dashArray: '8 8' }
+      ).addTo(layer);
+    }
     if (valid.length && !fittedRef.current) {
       const bounds = L.latLngBounds(valid.map((d) => [Number(d.latitude), Number(d.longitude)]));
       map.fitBounds(bounds.pad(0.16), { maxZoom: 8, animate: false });

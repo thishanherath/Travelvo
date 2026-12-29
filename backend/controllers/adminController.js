@@ -50,7 +50,7 @@ const AdminController = {
     return json({
       items: rows.map((u) => ({
         id: u.id, name: u.name, email: u.email, role: u.role, status: u.status, avatarUrl: u.avatar_url,
-        createdAt: u.created_at, reviewCount: u.review_count, tripCount: u.trip_count, wishlistCount: u.wishlist_count
+        createdAt: u.created_at, reviewCount: u.review_count, wishlistCount: u.wishlist_count
       }))
     });
   },

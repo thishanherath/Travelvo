@@ -1,13 +1,23 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { ChevronDown, Compass, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ChevronDown, Compass, LocateFixed, Search, SlidersHorizontal, Sun, X } from 'lucide-react';
 import DestinationCard from '../components/DestinationCard';
 import { EmptyState, ErrorState, Pagination, SkeletonCard } from '../components/ui';
 import { api, cn } from '../lib/api';
 import { usePageMeta } from '../lib/seo';
+import { useToast } from '../context/AppProviders';
+
+const MONTHS = [
+  { num: 1, name: 'January' }, { num: 2, name: 'February' }, { num: 3, name: 'March' },
+  { num: 4, name: 'April' }, { num: 5, name: 'May' }, { num: 6, name: 'June' },
+  { num: 7, name: 'July' }, { num: 8, name: 'August' }, { num: 9, name: 'September' },
+  { num: 10, name: 'October' }, { num: 11, name: 'November' }, { num: 12, name: 'December' }
+];
 
 const SORTS = [
   { value: 'popular', label: 'Most popular' },
+  { value: 'nearest', label: 'Nearest to me' },
+  { value: 'season', label: 'Best for season' },
   { value: 'alpha', label: 'Alphabetical (A–Z)' },
   { value: 'rating', label: 'Highest rated' },
   { value: 'newest', label: 'Newest first' }
@@ -25,27 +35,33 @@ function Select({ label, value, onChange, children }) {
   );
 }
 
-export default function Explore({ curated = false }) {
+export default function Explore() {
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const [meta, setMeta] = useState({ categories: [], provinces: [], experiences: [] });
-  const [data, setData] = useState({ items: [], total: 0, page: 1, pages: 1 });
+  const [data, setData] = useState({ items: [], total: 0, page: 1, pages: 1, seasonContext: null });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchInput, setSearchInput] = useState(params.get('q') || '');
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [locating, setLocating] = useState(false);
+  const { toast } = useToast();
   const resultsRef = useRef(null);
   const q = params.get('q') || '';
   const category = params.get('category') || '';
   const province = params.get('province') || '';
   const district = params.get('district') || '';
   const experience = params.get('experience') || '';
-  const sort = params.get('sort') || 'popular';
+  const month = params.get('month') || '';
+  const lat = params.get('lat') || '';
+  const lng = params.get('lng') || '';
+  const nearMeActive = Boolean(lat && lng);
+  const sort = params.get('sort') || (nearMeActive ? 'nearest' : month ? 'season' : 'popular');
   const page = Math.max(parseInt(params.get('page') || '1', 10) || 1, 1);
   const hidden = params.get('hidden') === '1';
   const queryString = params.toString();
 
-  usePageMeta(curated ? 'All Destinations' : 'Explore Places', 'Search and filter Sri Lankan destinations by category, province, district and travel experience.');
+  usePageMeta('Explore Places', 'Search and filter Sri Lankan destinations by category, province, district, season and travel experience.');
 
   useEffect(() => { api('/meta').then(setMeta).catch(() => {}); }, []);
   useEffect(() => { setSearchInput(q); }, [q]);
@@ -85,9 +101,51 @@ export default function Explore({ curated = false }) {
     return () => ctrl.abort();
   }, [load]);
 
+  const toggleNearMe = () => {
+    if (nearMeActive) {
+      const next = new URLSearchParams(params);
+      next.delete('lat'); next.delete('lng');
+      if (next.get('sort') === 'nearest') next.delete('sort');
+      next.delete('page');
+      setParams(next);
+      return;
+    }
+    if (!navigator.geolocation) {
+      toast('Location services are not supported by your browser.', 'error');
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const next = new URLSearchParams(params);
+        next.set('lat', pos.coords.latitude.toFixed(5));
+        next.set('lng', pos.coords.longitude.toFixed(5));
+        next.set('sort', 'nearest');
+        next.delete('page');
+        setParams(next);
+        setLocating(false);
+        toast('Showing destinations nearest to you with estimated drive times.');
+      },
+      () => {
+        setLocating(false);
+        toast('Could not access your location. Allow location permission to use Near Me.', 'error');
+      },
+      { enableHighAccuracy: false, timeout: 8000 }
+    );
+  };
+
   const selectedProvince = useMemo(() => meta.provinces.find((p) => p.slug === province), [meta.provinces, province]);
   const districtOptions = selectedProvince ? selectedProvince.districts : meta.provinces.flatMap((p) => p.districts.map((d) => ({ ...d, province: p.name })));
-  const active = [['category', category, meta.categories.find((c) => c.slug === category)?.name], ['province', province, selectedProvince?.name], ['district', district, districtOptions.find((d) => d.slug === district)?.name], ['experience', experience, experience], ['q', q, q ? `“${q}”` : ''], ['hidden', hidden ? '1' : '', hidden ? 'Hidden gems only' : '']].filter(([, v]) => v);
+  const active = [
+    ['category', category, meta.categories.find((c) => c.slug === category)?.name],
+    ['province', province, selectedProvince?.name],
+    ['district', district, districtOptions.find((d) => d.slug === district)?.name],
+    ['experience', experience, experience],
+    ['month', month, month ? `Best in ${MONTHS[Number(month) - 1]?.name || ''}` : ''],
+    ['near', nearMeActive ? '1' : '', nearMeActive ? 'Near me' : ''],
+    ['q', q, q ? `“${q}”` : ''],
+    ['hidden', hidden ? '1' : '', hidden ? 'Hidden gems only' : '']
+  ].filter(([, v]) => v);
   const clearAll = () => { setParams(new URLSearchParams()); setSearchInput(''); };
   const goPage = (n) => {
     setFilter('page', String(n));
@@ -101,11 +159,11 @@ export default function Explore({ curated = false }) {
         <div className="pointer-events-none absolute -bottom-32 left-[12%] h-72 w-72 rounded-full bg-emerald/15 blur-[90px]" />
         <div className="page-x relative">
           <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs font-semibold text-charcoal/45 dark:text-ivory/45">
-            <Link to="/" className="transition hover:text-emerald dark:hover:text-gold">Home</Link><span>/</span><span className="text-charcoal/75 dark:text-ivory/75">{curated ? 'Destinations' : 'Explore Places'}</span>
+            <Link to="/" className="transition hover:text-emerald dark:hover:text-gold">Home</Link><span>/</span><span className="text-charcoal/75 dark:text-ivory/75">Explore Places</span>
           </nav>
-          <p className="eyebrow">{curated ? 'The full collection' : 'Find your next place'}</p>
+          <p className="eyebrow">Explore Sri Lanka</p>
           <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4.6rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
-            {curated ? <>Every place has a <span className="text-emerald dark:text-gold">story.</span></> : <>Find your next <span className="text-emerald dark:text-gold">extraordinary</span> place.</>}
+            Find your next <span className="text-emerald dark:text-gold">extraordinary</span> place.
           </h1>
           <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-charcoal/62 dark:text-ivory/62">Search the island by name, district or mood. Filter by province, category and the kind of traveller you are right now.</p>
         </div>
@@ -142,13 +200,35 @@ export default function Explore({ curated = false }) {
                 <Select label="Travel experience" value={experience} onChange={(v) => setFilter('experience', v)}>
                   <option value="">Any experience</option>{(meta.experiences || []).map((e) => <option key={e} value={e}>{e}</option>)}
                 </Select>
-                <div className="hidden lg:block" />
-                <div className="flex items-end">
-                  <button onClick={() => setFilter('hidden', hidden ? '' : '1')} className={cn('btn-ghost w-full px-4 py-2.5 text-[13px]', hidden && '!border-forest !bg-forest !text-ivory dark:!border-gold dark:!bg-gold dark:!text-forest')}><Compass size={15} /> Hidden gems only</button>
+                <Select label="Best in month" value={month} onChange={(v) => setFilter('month', v)}>
+                  <option value="">Any month</option>
+                  {MONTHS.map((m) => <option key={m.num} value={String(m.num)}>{m.name}</option>)}
+                </Select>
+                <div className="flex items-end gap-2">
+                  <button type="button" onClick={toggleNearMe} disabled={locating} className={cn('btn-ghost flex-1 px-3 py-2.5 text-[12px]', nearMeActive && '!border-emerald !bg-emerald !text-white dark:!border-gold dark:!bg-gold dark:!text-forest')}>
+                    <LocateFixed size={14} /> {locating ? 'Locating…' : 'Near me'}
+                  </button>
+                  <button type="button" onClick={() => setFilter('hidden', hidden ? '' : '1')} className={cn('btn-ghost flex-1 px-3 py-2.5 text-[12px]', hidden && '!border-forest !bg-forest !text-ivory dark:!border-gold dark:!bg-gold dark:!text-forest')}>
+                    <Compass size={14} /> Gems
+                  </button>
                 </div>
               </div>
             </div>
           </div>
+
+          {data.seasonContext && (
+            <div className="mt-6 flex flex-col gap-3 rounded-[1.5rem] border border-emerald/15 bg-emerald/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:border-gold/20 dark:bg-gold/[0.06]">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald/15 text-emerald dark:bg-gold/15 dark:text-gold"><Sun size={18} /></span>
+                <div>
+                  <p className="text-[11px] font-bold tracking-[0.16em] text-emerald uppercase dark:text-gold-light">{data.seasonContext.name} · {data.seasonContext.season}</p>
+                  <p className="mt-0.5 text-sm font-bold">{data.seasonContext.headline}</p>
+                  <p className="mt-0.5 text-xs text-charcoal/65 dark:text-ivory/65">{data.seasonContext.summary}</p>
+                </div>
+              </div>
+              <Link to="/trails" className="btn-ghost btn-sm shrink-0">View seasonal trails</Link>
+            </div>
+          )}
 
           <div ref={resultsRef} className="mt-8 flex scroll-mt-28 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm font-semibold text-charcoal/60 dark:text-ivory/60" aria-live="polite">
@@ -157,7 +237,7 @@ export default function Explore({ curated = false }) {
             {active.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
                 {active.map(([key, value, label]) => (
-                  <button key={key} onClick={() => { if (key === 'q') { setSearchInput(''); setFilter('q', '', true); } else setFilter(key, ''); }} className="inline-flex items-center gap-1.5 rounded-full bg-emerald/10 px-3 py-1.5 text-[11px] font-bold text-emerald transition hover:bg-emerald/20 dark:bg-gold/10 dark:text-gold-light dark:hover:bg-gold/20" aria-label={`Remove filter ${label}`}>
+                  <button key={key} onClick={() => { if (key === 'q') { setSearchInput(''); setFilter('q', '', true); } else if (key === 'near') { toggleNearMe(); } else setFilter(key, ''); }} className="inline-flex items-center gap-1.5 rounded-full bg-emerald/10 px-3 py-1.5 text-[11px] font-bold text-emerald transition hover:bg-emerald/20 dark:bg-gold/10 dark:text-gold-light dark:hover:bg-gold/20" aria-label={`Remove filter ${label}`}>
                     {label}<X size={12} />
                   </button>
                 ))}

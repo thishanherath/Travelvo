@@ -27,7 +27,9 @@ export function mapCard(row) {
     province: { id: row.province_id, name: row.province_name, slug: row.province_slug },
     avgRating: Math.round(Number(row.avg_rating || 0) * 10) / 10,
     reviewCount: Number(row.review_count || 0),
-    budget: { low: row.budget_low, mid: row.budget_mid, high: row.budget_high }
+    budget: { low: row.budget_low, mid: row.budget_mid, high: row.budget_high },
+    ...(row._season ? { season: row._season } : {}),
+    ...(row._route ? { route: row._route } : {})
   };
 }
 

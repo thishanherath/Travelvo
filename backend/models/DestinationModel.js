@@ -1,5 +1,6 @@
 // Destination queries for public browsing, detail pages and admin CRUD (MongoDB).
 import { getDb, nextId, runResult } from '../db/index.js';
+import { estimateRoute, evaluateSeason } from '../lib/discovery.js';
 
 const escapeRegex = (s = '') => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const strip = (doc) => { if (!doc) return doc; const { _id, ...rest } = doc; return rest; };
@@ -40,6 +41,8 @@ export async function attachCards(db, docs) {
 function sortCards(rows, sort) {
   const byName = (a, b) => String(a.name).localeCompare(String(b.name), 'en', { sensitivity: 'base' });
   const copy = [...rows];
+  if (sort === 'nearest') return copy.sort((a, b) => (a._route?.roadKm ?? Infinity) - (b._route?.roadKm ?? Infinity) || byName(a, b));
+  if (sort === 'season') return copy.sort((a, b) => (b._season?.score ?? 0) - (a._season?.score ?? 0) || Number(b.popularity || 0) - Number(a.popularity || 0) || byName(a, b));
   if (sort === 'alpha') return copy.sort(byName);
   if (sort === 'newest') return copy.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)) || b.id - a.id);
   if (sort === 'rating') return copy.sort((a, b) => Number(b.avg_rating || 0) - Number(a.avg_rating || 0) || Number(b.review_count || 0) - Number(a.review_count || 0) || byName(a, b));
@@ -65,7 +68,7 @@ const DestinationModel = {
     return getDb().collection('destinations').countDocuments({ is_published: 1 });
   },
 
-  async listPublished(env, { search, category, province, district, experience, featured, hidden, sort, limit, page }) {
+  async listPublished(env, { search, category, province, district, experience, featured, hidden, month, lat, lng, radiusKm, sort, limit, page }) {
     const db = getDb();
     const filter = { is_published: 1 };
 
@@ -111,10 +114,41 @@ const DestinationModel = {
     if (hidden) filter.hidden_gem = 1;
 
     const docs = await db.collection('destinations').find(filter).toArray();
-    const cards = sortCards(await attachCards(db, docs), sort);
+    let cards = await attachCards(db, docs);
+
+    const monthNum = Number(month);
+    const hasMonth = Number.isInteger(monthNum) && monthNum >= 1 && monthNum <= 12;
+    if (hasMonth) {
+      cards = cards
+        .map((c) => ({ ...c, _season: evaluateSeason(c, monthNum) }))
+        .filter((c) => c._season && c._season.score >= 2);
+    }
+
+    const hasGeo = Number.isFinite(lat) && Number.isFinite(lng);
+    if (hasGeo) {
+      cards = cards.map((c) => ({
+        ...c,
+        _route: Number.isFinite(c.latitude) && Number.isFinite(c.longitude) ? estimateRoute(lat, lng, c.latitude, c.longitude) : null
+      }));
+      if (Number.isFinite(radiusKm) && radiusKm > 0) {
+        cards = cards.filter((c) => c._route && c._route.roadKm <= radiusKm);
+      }
+    }
+
+    const effectiveSort = sort || (hasGeo ? 'nearest' : hasMonth ? 'season' : 'popular');
+    cards = sortCards(cards, effectiveSort);
     const total = cards.length;
     const start = (page - 1) * limit;
     return { rows: cards.slice(start, start + limit), total };
+  },
+
+  async findPublishedBySlugs(env, slugs = []) {
+    if (!slugs.length) return [];
+    const db = getDb();
+    const docs = await db.collection('destinations').find({ is_published: 1, slug: { $in: slugs } }).toArray();
+    const cards = await attachCards(db, docs);
+    const bySlug = new Map(cards.map((c) => [c.slug, c]));
+    return slugs.map((s) => bySlug.get(s)).filter(Boolean);
   },
 
   async findBySlugPublished(env, slug) {

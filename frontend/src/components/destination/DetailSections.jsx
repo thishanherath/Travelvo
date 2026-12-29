@@ -66,13 +66,15 @@ export function NearbyList({ items = [] }) {
     <section>
       <p className="eyebrow">Keep exploring</p>
       <h2 className="mt-3 font-display text-[clamp(1.8rem,3.2vw,2.6rem)] leading-tight font-extrabold tracking-[-0.035em]">Nearby places</h2>
-      <p className="mt-2 text-sm text-charcoal/55 dark:text-ivory/55">Straight-line distances from this destination. Check actual travel times and road conditions locally.</p>
+      <p className="mt-2 text-sm text-charcoal/55 dark:text-ivory/55">Estimated road distances and driving times from this destination (terrain-adjusted for Sri Lanka roads).</p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {items.map((d) => (
           <Link key={d.id} to={`/destinations/${d.slug}`} className="group flex items-center gap-4 rounded-[1.4rem] border border-forest/7 bg-white p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-forest/20 hover:shadow-soft dark:border-white/8 dark:bg-night-soft">
             <img src={d.imageUrl} alt={d.name} loading="lazy" className="h-[76px] w-[88px] shrink-0 rounded-2xl object-cover" />
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold tracking-[0.15em] text-emerald uppercase dark:text-gold-light">{d.distanceKm} km away · {d.district.name}</p>
+              <p className="text-[10px] font-bold tracking-[0.15em] text-emerald uppercase dark:text-gold-light">
+                {d.route ? `~${d.route.roadKm} km · ~${d.route.driveLabel} drive` : `${d.distanceKm} km away`} · {d.district.name}
+              </p>
               <h3 className="mt-1 truncate font-display text-[17px] font-extrabold transition-colors group-hover:text-emerald dark:group-hover:text-gold">{d.name}</h3>
               <p className="mt-0.5 line-clamp-1 text-xs text-charcoal/50 dark:text-ivory/50">{d.category.name}</p>
             </div>
@@ -103,7 +105,6 @@ export function InfoSidebar({ destination: d }) {
         </div>
       </div>
       <WeatherCard latitude={d.latitude} longitude={d.longitude} />
-      <Link to="/planner" className="btn-primary w-full">Plan a trip with {d.name}</Link>
     </aside>
   );
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { ArrowUpRight, Heart, MapPin, MessageSquare, Route, Star, Users } from 'lucide-react';
+import { ArrowUpRight, Heart, MapPin, MessageSquare, Star, Users } from 'lucide-react';
 import { api, formatDate } from '../../lib/api';
 import { usePageMeta } from '../../lib/seo';
 import { AdminEmpty, AdminError, AdminHead, AdminTableWrap, StatusPill } from './AdminUI';
@@ -15,7 +15,7 @@ export default function AdminOverview() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  usePageMeta('Admin Overview', 'LankaExplore administration overview.');
+  usePageMeta('Admin Overview', 'Travelvo Sri Lanka administration overview.');
   const load = useCallback(() => { setLoading(true); setError(null); api('/admin/stats').then(setStats).catch((e) => setError(e.message)).finally(() => setLoading(false)); }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -46,8 +46,8 @@ export default function AdminOverview() {
         ))}
       </div>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-3">
-        {[[Route, 'Trips created', t.trips], [Heart, 'Wishlist saves', t.wishlists], [MessageSquare, 'Pending reviews', t.pendingReviews]].map(([Icon, label, val]) => (
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {[[Heart, 'Wishlist saves', t.wishlists], [MessageSquare, 'Pending reviews', t.pendingReviews]].map(([Icon, label, val]) => (
           <div key={label} className="flex items-center gap-3 rounded-2xl border border-forest/8 bg-white px-4 py-3.5 dark:border-white/8 dark:bg-night-soft"><span className="grid h-9 w-9 place-items-center rounded-xl bg-forest/5 text-emerald dark:bg-white/6 dark:text-gold"><Icon size={16} /></span><div><p className="font-display text-lg leading-none font-extrabold">{val}</p><p className="mt-1 text-[11px] font-semibold text-charcoal/45 dark:text-ivory/45">{label}</p></div></div>
         ))}
       </div>

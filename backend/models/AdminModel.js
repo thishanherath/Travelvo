@@ -18,12 +18,11 @@ const AdminModel = {
     const months = lastMonths(6);
     const since = months[0] + '-01';
 
-    const [users, admins, destinations, reviews, trips, wishlists, pendingReviews, avgAgg, cats, dests, reviewDocs, userDocs, ratingAgg] = await Promise.all([
+    const [users, admins, destinations, reviews, wishlists, pendingReviews, avgAgg, cats, dests, reviewDocs, userDocs, ratingAgg] = await Promise.all([
       db.collection('users').countDocuments({}),
       db.collection('users').countDocuments({ role: 'admin' }),
       db.collection('destinations').countDocuments({}),
       db.collection('reviews').countDocuments({}),
-      db.collection('trips').countDocuments({}),
       db.collection('wishlists').countDocuments({}),
       db.collection('reviews').countDocuments({ status: 'pending' }),
       db.collection('reviews').aggregate([{ $match: { status: 'approved' } }, { $group: { _id: null, avg: { $avg: '$rating' } } }]).toArray(),
@@ -95,7 +94,7 @@ const AdminModel = {
     const ratingDistribution = ratingAgg.map((r) => ({ rating: r._id, count: r.count }));
 
     return {
-      totals: { users, admins, destinations, reviews, trips, wishlists, pendingReviews, avgRating: Math.round(Number(avgAgg[0]?.avg || 0) * 10) / 10 },
+      totals: { users, admins, destinations, reviews, wishlists, pendingReviews, avgRating: Math.round(Number(avgAgg[0]?.avg || 0) * 10) / 10 },
       reviewsByMonth: months.map((m) => ({ month: m, count: reviewMonthMap[m] || 0 })),
       usersByMonth: months.map((m) => ({ month: m, count: userMonthMap[m] || 0 })),
       destinationsByCategory,

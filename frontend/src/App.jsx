@@ -9,8 +9,8 @@ import { useAuth } from './context/AppProviders';
 const Explore = lazy(() => import('./pages/Explore'));
 const DestinationDetail = lazy(() => import('./pages/DestinationDetail'));
 const MapPage = lazy(() => import('./pages/MapPage'));
-const Planner = lazy(() => import('./pages/Planner'));
-const TripDetail = lazy(() => import('./pages/TripDetail'));
+const Trails = lazy(() => import('./pages/Trails'));
+const TrailDetail = lazy(() => import('./pages/Trails').then((m) => ({ default: m.TrailDetail })));
 const Stories = lazy(() => import('./pages/Stories'));
 const ArticleDetail = lazy(() => import('./pages/Stories').then((m) => ({ default: m.ArticleDetail })));
 const Profile = lazy(() => import('./pages/Profile'));
@@ -55,13 +55,13 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="explore" element={<SuspensePage><Explore /></SuspensePage>} />
-          <Route path="destinations" element={<SuspensePage><Explore curated /></SuspensePage>} />
+          <Route path="destinations" element={<Navigate to="/explore" replace />} />
           <Route path="destinations/:slug" element={<SuspensePage><DestinationDetail /></SuspensePage>} />
           <Route path="map" element={<SuspensePage><MapPage /></SuspensePage>} />
+          <Route path="trails" element={<SuspensePage><Trails /></SuspensePage>} />
+          <Route path="trails/:slug" element={<SuspensePage><TrailDetail /></SuspensePage>} />
           <Route path="stories" element={<SuspensePage><Stories /></SuspensePage>} />
           <Route path="stories/:slug" element={<SuspensePage><ArticleDetail /></SuspensePage>} />
-          <Route path="planner" element={<Protected><SuspensePage><Planner /></SuspensePage></Protected>} />
-          <Route path="trips/:id" element={<Protected><SuspensePage><TripDetail /></SuspensePage></Protected>} />
           <Route path="profile" element={<Protected><SuspensePage><Profile /></SuspensePage></Protected>} />
           <Route path="about" element={<SuspensePage><InfoPage type="about" /></SuspensePage>} />
           <Route path="contact" element={<SuspensePage><InfoPage type="contact" /></SuspensePage>} />

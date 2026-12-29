@@ -10,9 +10,8 @@ import { api, cn } from '../lib/api';
 const NAV = [
   { label: 'Home', to: '/' },
   { label: 'Explore Places', to: '/explore' },
-  { label: 'Destinations', to: '/destinations' },
   { label: 'Interactive Map', to: '/map' },
-  { label: 'Travel Planner', to: '/planner' },
+  { label: 'Curated Trails', to: '/trails' },
   { label: 'Travel Stories', to: '/stories' }
 ];
 const QUICK = [
@@ -178,7 +177,6 @@ export default function Navbar() {
                       <div className="py-1 text-sm font-semibold text-charcoal dark:text-ivory">
                         <Link to="/profile" role="menuitem" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 hover:bg-forest/5 dark:hover:bg-white/5"><User size={16} /> My Profile</Link>
                         <Link to="/profile?tab=wishlist" role="menuitem" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 hover:bg-forest/5 dark:hover:bg-white/5"><Heart size={16} /> Saved Places</Link>
-                        <Link to="/planner" role="menuitem" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 hover:bg-forest/5 dark:hover:bg-white/5"><MapPin size={16} /> My Trips</Link>
                         {user.role === 'admin' && <Link to="/admin" role="menuitem" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-emerald hover:bg-forest/5 dark:text-gold dark:hover:bg-white/5"><LayoutDashboard size={16} /> Admin Dashboard</Link>}
                         <button onClick={handleLogout} role="menuitem" className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-red-600 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/10"><LogOut size={16} /> Sign out</button>
                       </div>

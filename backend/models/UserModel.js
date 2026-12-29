@@ -67,12 +67,11 @@ const UserModel = {
 
   async counts(env, userId) {
     const db = getDb();
-    const [wishlist, trips, reviews] = await Promise.all([
+    const [wishlist, reviews] = await Promise.all([
       db.collection('wishlists').countDocuments({ user_id: userId }),
-      db.collection('trips').countDocuments({ user_id: userId }),
       db.collection('reviews').countDocuments({ user_id: userId }),
     ]);
-    return { wishlist, trips, reviews };
+    return { wishlist, reviews };
   },
 
   async reviewsWithDestination(env, userId) {
@@ -153,12 +152,11 @@ const UserModel = {
       .toArray();
     return Promise.all(
       users.map(async (u) => {
-        const [review_count, trip_count, wishlist_count] = await Promise.all([
+        const [review_count, wishlist_count] = await Promise.all([
           db.collection('reviews').countDocuments({ user_id: u.id }),
-          db.collection('trips').countDocuments({ user_id: u.id }),
           db.collection('wishlists').countDocuments({ user_id: u.id }),
         ]);
-        return { ...u, review_count, trip_count, wishlist_count };
+        return { ...u, review_count, wishlist_count };
       }),
     );
   },

@@ -63,7 +63,7 @@ export default function DestinationCard({ destination: d, variant = 'standard', 
             <div className="mt-4 flex items-center justify-between gap-3">
               {d.reviewCount > 0 ? (
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white"><Star size={13} className="fill-gold text-gold" /> {d.avgRating} <span className="font-medium text-white/55">({d.reviewCount} reviews)</span></span>
-              ) : <span className="text-[11px] font-semibold text-white/55">New to LankaExplore</span>}
+              ) : <span className="text-[11px] font-semibold text-white/55">New to Travelvo Sri Lanka</span>}
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-forest transition-all duration-300 group-hover:bg-gold group-hover:pr-5">Explore <ArrowUpRight size={14} /></span>
             </div>
           </div>
@@ -83,14 +83,26 @@ export default function DestinationCard({ destination: d, variant = 'standard', 
           <span className="rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold tracking-wider text-forest uppercase shadow-sm backdrop-blur-md">{d.category.name}</span>
           {heart}
         </div>
-        <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-white">
-          <MapPin size={13} className="text-gold-light" /> {d.district.name}, {d.province.name}
+        <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold tracking-wide text-white">
+          <span className="inline-flex items-center gap-1.5"><MapPin size={13} className="text-gold-light" /> {d.district.name}, {d.province.name}</span>
+          {d.route && (
+            <span className="rounded-full bg-forest-deep/80 px-2.5 py-1 text-[10px] font-bold text-gold-light backdrop-blur-md">
+              ~{d.route.roadKm} km · {d.route.driveLabel}
+            </span>
+          )}
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-display text-[21px] leading-tight font-extrabold tracking-tight"><Link to={`/destinations/${d.slug}`} className="transition-colors hover:text-emerald dark:hover:text-gold">{d.name}</Link></h3>
-          {d.hiddenGem && <span className="mt-1 shrink-0 rounded-full bg-emerald/10 px-2.5 py-1 text-[10px] font-bold text-emerald uppercase tracking-wider dark:bg-gold/10 dark:text-gold">Hidden gem</span>}
+          <div className="mt-1 flex shrink-0 flex-wrap justify-end gap-1">
+            {d.season && (
+              <span className={cn('rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider', d.season.status === 'ideal' ? 'bg-emerald/12 text-emerald dark:bg-emerald/25 dark:text-emerald-200' : 'bg-amber-500/12 text-amber-800 dark:bg-amber-400/15 dark:text-amber-200')}>
+                {d.season.label}
+              </span>
+            )}
+            {d.hiddenGem && <span className="rounded-full bg-emerald/10 px-2.5 py-1 text-[10px] font-bold text-emerald uppercase tracking-wider dark:bg-gold/10 dark:text-gold">Hidden gem</span>}
+          </div>
         </div>
         <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-charcoal/62 dark:text-ivory/60">{d.shortDescription}</p>
         <div className="mt-4 flex items-center justify-between border-t border-forest/7 pt-4 dark:border-white/8">

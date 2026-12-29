@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CalendarPlus, Check, Compass, Heart, MapPin, Navigation, Share2, ShieldAlert, Sparkles, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Compass, Heart, MapPin, Navigation, Share2, ShieldAlert, Sparkles, Star } from 'lucide-react';
 import InteractiveMap from '../components/InteractiveMap';
 import DestinationCard from '../components/DestinationCard';
 import ReviewsSection from '../components/destination/ReviewsSection';
-import AddToTripModal from '../components/destination/AddToTripModal';
 import { Gallery, InfoSidebar, NearbyList } from '../components/destination/DetailSections';
 import { Badge, ErrorState, PageLoader, SmartImage, Spinner } from '../components/ui';
 import { api, cn } from '../lib/api';
@@ -18,14 +17,13 @@ export default function DestinationDetail() {
   const [error, setError] = useState(null);
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [tripOpen, setTripOpen] = useState(false);
   const { user, refresh } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
   const d = data?.destination;
 
-  usePageMeta(d ? `${d.name}, ${d.district?.name}` : 'Destination', d ? `${d.shortDescription} Explore ${d.name} in ${d.district?.name} District, Sri Lanka.` : 'Destination guide on LankaExplore.', d?.imageUrl);
+  usePageMeta(d ? `${d.name}, ${d.district?.name}` : 'Destination', d ? `${d.shortDescription} Explore ${d.name} in ${d.district?.name} District, Sri Lanka.` : 'Destination guide on Travelvo Sri Lanka.', d?.imageUrl);
 
   const load = useCallback(async (silent = false) => {
     if (!silent) { setLoading(true); setError(null); }
@@ -68,7 +66,7 @@ export default function DestinationDetail() {
   const share = async () => {
     const url = window.location.href;
     try {
-      if (navigator.share) await navigator.share({ title: `${d.name} — LankaExplore`, text: d.shortDescription, url });
+      if (navigator.share) await navigator.share({ title: `${d.name} — Travelvo Sri Lanka`, text: d.shortDescription, url });
       else { await navigator.clipboard.writeText(url); toast('Link copied. Share it with your travel crew.'); }
     } catch (e) { if (e.name !== 'AbortError') { try { await navigator.clipboard.writeText(url); toast('Link copied to your clipboard.'); } catch { toast('Could not copy the link.', 'error'); } } }
   };
@@ -97,7 +95,6 @@ export default function DestinationDetail() {
             <button onClick={toggleSave} disabled={busy} className={cn('btn px-6 py-3', saved ? 'bg-gold text-forest hover:bg-gold-light' : 'bg-white text-forest hover:bg-ivory')} aria-pressed={saved}>
               {busy ? <Spinner className="h-4 w-4" /> : <Heart size={17} className={saved ? 'fill-forest' : ''} />} {saved ? 'Saved to Wishlist' : 'Save to Wishlist'}
             </button>
-            <button onClick={() => (user ? setTripOpen(true) : (toast('Sign in to start planning a trip.', 'info'), goLogin()))} className="btn-gold px-6 py-3"><CalendarPlus size={17} /> Add to My Trip</button>
             <button onClick={share} className="btn-glass px-5 py-3"><Share2 size={16} /> Share</button>
             <button onClick={directions} className="btn-glass px-5 py-3"><Navigation size={16} /> Get Directions</button>
           </div>
@@ -209,8 +206,6 @@ export default function DestinationDetail() {
           </div>
         </section>
       )}
-
-      <AddToTripModal open={tripOpen} onClose={() => setTripOpen(false)} destination={d} />
     </>
   );
 }

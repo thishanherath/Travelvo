@@ -23,7 +23,7 @@ function AuthShell({ children, title, subtitle, footer }) {
               ))}
             </ul>
           </div>
-          <p className="text-[11px] font-semibold tracking-[0.2em] text-white/35 uppercase">LankaExplore · Discover Sri Lanka Beyond the Ordinary</p>
+          <p className="text-[11px] font-semibold tracking-[0.2em] text-white/35 uppercase">Travelvo Sri Lanka · Discover Sri Lanka Beyond the Ordinary</p>
         </div>
       </div>
       <div className="flex flex-col px-5 py-7 sm:px-10 lg:px-16">

@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CalendarDays, Camera, Heart, Map, MessageSquare, Pencil, Plus, ShieldCheck, Star, Trash2, UserRound } from 'lucide-react';
+import { CalendarDays, Camera, Heart, MessageSquare, Pencil, ShieldCheck, Trash2, UserRound } from 'lucide-react';
 import DestinationCard from '../components/DestinationCard';
-import { Badge, EmptyState, ErrorState, Modal, PageLoader, SmartImage, Spinner, Stars } from '../components/ui';
-import { api, cn, formatDate, formatTripRange } from '../lib/api';
+import { Badge, EmptyState, ErrorState, Modal, PageLoader, Spinner, Stars } from '../components/ui';
+import { api, cn, formatDate } from '../lib/api';
 import { usePageMeta } from '../lib/seo';
 import { useAuth, useToast } from '../context/AppProviders';
 
 const TABS = [
   { key: 'overview', label: 'Overview', icon: UserRound },
   { key: 'wishlist', label: 'Saved places', icon: Heart },
-  { key: 'trips', label: 'My trips', icon: Map },
   { key: 'reviews', label: 'My reviews', icon: MessageSquare }
 ];
 
@@ -19,18 +18,18 @@ export default function Profile() {
   const { toast } = useToast();
   const [params, setParams] = useSearchParams();
   const tab = TABS.some((t) => t.key === params.get('tab')) ? params.get('tab') : 'overview';
-  const [data, setData] = useState({ wishlist: [], trips: [], reviews: [] });
+  const [data, setData] = useState({ wishlist: [], reviews: [] });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [editOpen, setEditOpen] = useState(false);
-  usePageMeta('My Profile', 'Manage your LankaExplore profile, saved destinations, trips and reviews.');
+  usePageMeta('My Profile', 'Manage your Travelvo Sri Lanka profile, saved destinations and reviews.');
   const setTab = (key) => setParams(key === 'overview' ? {} : { tab: key });
 
   const load = useCallback(async () => {
     setLoading(true); setError(null);
     try {
-      const [w, t, r] = await Promise.all([api('/wishlist'), api('/trips'), api('/auth/reviews')]);
-      setData({ wishlist: w.items, trips: t.items, reviews: r.items });
+      const [w, r] = await Promise.all([api('/wishlist'), api('/auth/reviews')]);
+      setData({ wishlist: w.items, reviews: r.items });
     } catch (e) { setError(e.message); }
     finally { setLoading(false); }
   }, []);
@@ -42,7 +41,7 @@ export default function Profile() {
     catch (e) { toast(e.message || 'Could not delete the review.', 'error'); }
   };
 
-  const counts = { wishlist: stats.wishlist ?? data.wishlist.length, trips: stats.trips ?? data.trips.length, reviews: stats.reviews ?? data.reviews.length };
+  const counts = { wishlist: stats.wishlist ?? data.wishlist.length, reviews: stats.reviews ?? data.reviews.length };
 
   return (
     <>
@@ -85,8 +84,8 @@ export default function Profile() {
               <>
                 {tab === 'overview' && (
                   <div className="space-y-8">
-                    <div className="grid gap-4 sm:grid-cols-3">
-                      {[[Heart, 'Saved places', counts.wishlist, 'wishlist', 'Places you want to remember'], [Map, 'Trips planned', counts.trips, 'trips', 'Itineraries in progress or done'], [MessageSquare, 'Reviews shared', counts.reviews, 'reviews', 'Your stories for other travellers']].map(([Icon, label, count, key, sub]) => (
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      {[[Heart, 'Saved places', counts.wishlist, 'wishlist', 'Places you want to remember'], [MessageSquare, 'Reviews shared', counts.reviews, 'reviews', 'Your stories for other travellers']].map(([Icon, label, count, key, sub]) => (
                         <button key={key} onClick={() => setTab(key)} className="group rounded-[1.6rem] border border-forest/8 bg-white p-5 text-left shadow-[0_18px_50px_-36px_rgba(18,55,42,0.4)] transition hover:-translate-y-1 hover:shadow-soft dark:border-white/8 dark:bg-night-soft">
                           <span className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald/10 text-emerald transition group-hover:bg-gold group-hover:text-forest dark:bg-gold/10 dark:text-gold dark:group-hover:bg-gold dark:group-hover:text-forest"><Icon size={20} /></span>
                           <p className="mt-4 font-display text-4xl leading-none font-extrabold">{count}</p>
@@ -95,19 +94,11 @@ export default function Profile() {
                         </button>
                       ))}
                     </div>
-                    <div className="grid gap-5 lg:grid-cols-2">
-                      <div className="card p-6">
-                        <div className="flex items-center justify-between"><h2 className="font-display text-xl font-extrabold">Recently saved</h2><button onClick={() => setTab('wishlist')} className="link-underline !text-xs">View wishlist</button></div>
-                        {data.wishlist.length === 0 ? <p className="mt-3 text-sm text-charcoal/55 dark:text-ivory/55">Nothing saved yet. Tap the heart on any destination card to keep it here.</p> : (
-                          <div className="mt-4 space-y-3">{data.wishlist.slice(0, 3).map((d) => <Link key={d.id} to={`/destinations/${d.slug}`} className="flex items-center gap-3 rounded-2xl p-1.5 transition hover:bg-forest/5 dark:hover:bg-white/5"><img src={d.imageUrl} alt="" className="h-14 w-16 rounded-xl object-cover" /><span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">{d.name}</span><span className="block truncate text-[11px] text-charcoal/50 dark:text-ivory/50">{d.district.name} · {d.category.name}</span></span></Link>)}</div>
-                        )}
-                      </div>
-                      <div className="card p-6">
-                        <div className="flex items-center justify-between"><h2 className="font-display text-xl font-extrabold">Upcoming trips</h2><Link to="/planner" className="link-underline !text-xs">All trips</Link></div>
-                        {data.trips.length === 0 ? <p className="mt-3 text-sm text-charcoal/55 dark:text-ivory/55">No trips yet. Start planning with dates and a few places you love.</p> : (
-                          <div className="mt-4 space-y-3">{data.trips.slice(0, 3).map((t) => <Link key={t.id} to={`/trips/${t.id}`} className="flex items-center gap-3 rounded-2xl border border-forest/7 p-3 transition hover:border-forest/20 hover:bg-forest/[0.02] dark:border-white/8 dark:hover:border-white/20"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald/10 text-emerald dark:bg-gold/10 dark:text-gold"><Map size={17} /></span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">{t.name}</span><span className="block text-[11px] text-charcoal/50 dark:text-ivory/50">{formatTripRange(t.startDate, t.endDate)} · {t.itemCount} places</span></span></Link>)}</div>
-                        )}
-                      </div>
+                    <div className="card p-6">
+                      <div className="flex items-center justify-between"><h2 className="font-display text-xl font-extrabold">Recently saved</h2><button onClick={() => setTab('wishlist')} className="link-underline !text-xs">View wishlist</button></div>
+                      {data.wishlist.length === 0 ? <p className="mt-3 text-sm text-charcoal/55 dark:text-ivory/55">Nothing saved yet. Tap the heart on any destination card to keep it here.</p> : (
+                        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{data.wishlist.slice(0, 3).map((d) => <Link key={d.id} to={`/destinations/${d.slug}`} className="flex items-center gap-3 rounded-2xl p-1.5 transition hover:bg-forest/5 dark:hover:bg-white/5"><img src={d.imageUrl} alt="" className="h-14 w-16 rounded-xl object-cover" /><span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">{d.name}</span><span className="block truncate text-[11px] text-charcoal/50 dark:text-ivory/50">{d.district.name} · {d.category.name}</span></span></Link>)}</div>
+                      )}
                     </div>
                   </div>
                 )}
@@ -115,19 +106,6 @@ export default function Profile() {
                 {tab === 'wishlist' && (
                   data.wishlist.length === 0 ? <EmptyState icon={Heart} title="Your wishlist is waiting for its first place" description="Tap the heart on any destination to save it here. Your wishlist stays private to your account." action={<Link to="/explore" className="btn-primary btn-sm">Explore destinations</Link>} /> : (
                     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{data.wishlist.map((d) => <DestinationCard key={d.id} destination={d} onWishlistChange={(id, saved) => { if (!saved) { setData((prev) => ({ ...prev, wishlist: prev.wishlist.filter((x) => x.id !== id) })); } }} />)}</div>
-                  )
-                )}
-
-                {tab === 'trips' && (
-                  data.trips.length === 0 ? <EmptyState icon={Map} title="No trips yet" description="Turn your saved places into a day-by-day journey. You can edit or delete trips at any time." action={<Link to="/planner?new=1" className="btn-primary btn-sm"><Plus size={15} /> Plan a trip</Link>} /> : (
-                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                      {data.trips.map((t) => (
-                        <Link key={t.id} to={`/trips/${t.id}`} className="group overflow-hidden rounded-[1.6rem] border border-forest/8 bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-lift dark:border-white/8 dark:bg-night-soft">
-                          <div className="relative h-36 bg-forest">{t.coverImage ? <img src={t.coverImage} alt="" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /> : <div className="grid h-full place-items-center"><Map size={32} className="text-gold/70" /></div>}<span className="absolute inset-0 bg-gradient-to-t from-forest-deep/75 to-transparent" /><span className="absolute bottom-3 left-4 right-4 font-display text-lg font-extrabold text-white">{t.name}</span></div>
-                          <div className="p-4"><p className="text-xs font-bold text-emerald dark:text-gold-light">{formatTripRange(t.startDate, t.endDate)}</p><p className="mt-1.5 text-xs text-charcoal/50 dark:text-ivory/50">{t.dayCount} days · {t.itemCount} places planned</p></div>
-                        </Link>
-                      ))}
-                    </div>
                   )
                 )}
 

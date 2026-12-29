@@ -4,21 +4,21 @@ import { usePageMeta } from '../lib/seo';
 
 const CONTENT = {
   about: {
-    eyebrow: 'About us', title: 'Built for travellers who look closer.', subtitle: 'LankaExplore is an independent discovery guide to Sri Lanka — made to help you find the places, stories and quiet corners that make this island unforgettable.',
+    eyebrow: 'About us', title: 'Built for travellers who look closer.', subtitle: 'Travelvo Sri Lanka is an independent discovery guide to Sri Lanka — made to help you find the places, stories and quiet corners that make this island unforgettable.',
     sections: [
-      { h: 'Why we exist', p: ['Sri Lanka is small enough to cross in a day and rich enough to explore for a lifetime. Too often, travel lists repeat the same handful of stops. We wanted a home for the whole island: the icons, the in-between places and the hidden gems that locals quietly love.', 'LankaExplore brings curated destination guides, an interactive map and a personal trip planner together in one calm, beautiful space.'] },
+      { h: 'Why we exist', p: ['Sri Lanka is small enough to cross in a day and rich enough to explore for a lifetime. Too often, travel lists repeat the same handful of stops. We wanted a home for the whole island: the icons, the in-between places and the hidden gems that locals quietly love.', 'Travelvo Sri Lanka brings curated destination guides, an interactive map and a personal trip planner together in one calm, beautiful space.'] },
       { h: 'What you can do here', list: ['Discover 25 curated destinations across all nine provinces.', 'Search and filter by category, province, district and travel experience.', 'Explore the island on a map built with OpenStreetMap and Leaflet.', 'Save favourites and build day-by-day itineraries with an honest cost estimate.', 'Share reviews and travel photos with other members.'] },
-      { h: 'Our editorial promise', p: ['We do not invent entrance fees, opening hours, contact numbers or travel restrictions. Where a detail has not been verified, the page says so clearly and asks you to check locally. Reviews on LankaExplore come only from registered members — we never write or buy fake reviews.', 'Planning budgets shown on destination and trip pages are clearly labelled estimates, not quotes.'] },
+      { h: 'Our editorial promise', p: ['We do not invent entrance fees, opening hours, contact numbers or travel restrictions. Where a detail has not been verified, the page says so clearly and asks you to check locally. Reviews on Travelvo Sri Lanka come only from registered members — we never write or buy fake reviews.', 'Planning budgets shown on destination and trip pages are clearly labelled estimates, not quotes.'] },
       { h: 'Photos, maps and data', p: ['Most destination photographs come from Wikipedia and Wikimedia Commons under their respective free licences. Three photos (Ella, Little Adam’s Peak and Hiriketiya) come from Pexels under the free Pexels License. Full credits are kept in the project’s CREDITS.md file. Maps use OpenStreetMap data © OpenStreetMap contributors. Live weather forecasts come from Open-Meteo. Fonts are Plus Jakarta Sans and Manrope, served from open-source packages.'] },
-      { h: 'A living project', p: ['LankaExplore is designed to grow. Sinhala and Tamil language support is planned for the future, and the content is managed through the admin dashboard so information can be corrected quickly.'] }
+      { h: 'A living project', p: ['Travelvo Sri Lanka is designed to grow. Sinhala and Tamil language support is planned for the future, and the content is managed through the admin dashboard so information can be corrected quickly.'] }
     ]
   },
   contact: {
     eyebrow: 'Contact us', title: 'Say hello, or help us improve.', subtitle: 'Found something out of date, a broken link or a place we should add? We read every message.',
     sections: [
-      { h: 'Email us', p: ['The best way to reach the LankaExplore team is by email. We aim to reply to genuine questions and corrections as quickly as we can, though this is a small independent project and we cannot offer a 24-hour emergency service.'] },
+      { h: 'Email us', p: ['The best way to reach the Travelvo Sri Lanka team is by email. We aim to reply to genuine questions and corrections as quickly as we can, though this is a small independent project and we cannot offer a 24-hour emergency service.'] },
       { h: 'Helpful things to include', list: ['For corrections: the page link and the detail you believe is wrong, ideally with an official source.', 'For account problems: the email address linked to your account (never send your password).', 'For destination suggestions: the place name, district and why it deserves a spot on the map.', 'For photo or copyright concerns: the exact image link and the basis of your request.'] },
-      { h: 'Before you travel', p: ['LankaExplore does not sell tickets, tours or accommodation. For bookings, transport disruptions, safety incidents or medical help, contact the relevant operator, your accommodation or local authorities directly.'] }
+      { h: 'Before you travel', p: ['Travelvo Sri Lanka does not sell tickets, tours or accommodation. For bookings, transport disruptions, safety incidents or medical help, contact the relevant operator, your accommodation or local authorities directly.'] }
     ]
   },
   privacy: {
@@ -33,13 +33,13 @@ const CONTENT = {
     ]
   },
   terms: {
-    eyebrow: 'Legal', title: 'Terms & Conditions', subtitle: 'The ground rules for using LankaExplore. Please read them before creating an account or relying on our guides.',
+    eyebrow: 'Legal', title: 'Terms & Conditions', subtitle: 'The ground rules for using Travelvo Sri Lanka. Please read them before creating an account or relying on our guides.',
     sections: [
-      { h: 'Using the service', p: ['LankaExplore is a free travel discovery and planning platform. You may browse without an account. Creating an account, saving places, planning trips and posting reviews require registration. You must provide accurate details and keep your login secure.'] },
-      { h: 'Your content', p: ['You keep ownership of the reviews, notes and photos you post. By posting, you give LankaExplore permission to display that content on the platform and to moderate, hide or remove it. Only upload photos you took or have the right to share.'] },
+      { h: 'Using the service', p: ['Travelvo Sri Lanka is a free travel discovery and planning platform. You may browse without an account. Creating an account, saving places, planning trips and posting reviews require registration. You must provide accurate details and keep your login secure.'] },
+      { h: 'Your content', p: ['You keep ownership of the reviews, notes and photos you post. By posting, you give Travelvo Sri Lanka permission to display that content on the platform and to moderate, hide or remove it. Only upload photos you took or have the right to share.'] },
       { h: 'Community rules', list: ['Be honest and respectful. No harassment, hate speech, spam or discriminatory content.', 'No fake reviews, paid reviews or misleading claims about a place.', 'No illegal, dangerous or privacy-invasive material in reviews or photos.', 'One review per member per destination. Administrators may reject content that breaks these rules.'] },
       { h: 'Travel information', p: ['Guides are provided for general inspiration and planning. Entry fees, opening hours, weather, routes, safety conditions and accessibility can change. Always confirm important details with official sources before travelling. Planning budgets are estimates, not offers or quotes.'] },
-      { h: 'No bookings or emergencies', p: ['LankaExplore does not process bookings, payments or travel insurance, and is not an emergency service. Your use of third-party sites, transport or tours is between you and that provider.'] },
+      { h: 'No bookings or emergencies', p: ['Travelvo Sri Lanka does not process bookings, payments or travel insurance, and is not an emergency service. Your use of third-party sites, transport or tours is between you and that provider.'] },
       { h: 'Account suspension and changes', p: ['We may suspend accounts or remove content that breaks these terms or endangers other users. We may update these terms as the platform develops; the latest version will always be on this page.'] }
     ]
   }
@@ -71,13 +71,13 @@ export default function InfoPage({ type = 'about' }) {
             ))}
             {type === 'contact' && (
               <div className="flex flex-col items-start justify-between gap-4 rounded-[1.8rem] border border-forest/8 bg-white p-6 shadow-soft sm:flex-row sm:items-center dark:border-white/8 dark:bg-night-soft">
-                <div className="flex items-center gap-3"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald/10 text-emerald dark:bg-gold/10 dark:text-gold"><Mail size={21} /></span><div><p className="font-display text-lg font-extrabold">Email LankaExplore</p><p className="text-xs text-charcoal/50 dark:text-ivory/50">We usually reply within a few working days.</p></div></div>
+                <div className="flex items-center gap-3"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald/10 text-emerald dark:bg-gold/10 dark:text-gold"><Mail size={21} /></span><div><p className="font-display text-lg font-extrabold">Email Travelvo Sri Lanka</p><p className="text-xs text-charcoal/50 dark:text-ivory/50">We usually reply within a few working days.</p></div></div>
                 <a href="mailto:hello@lankaexplore.lk" className="btn-primary shrink-0">hello@lankaexplore.lk</a>
               </div>
             )}
             <div className="flex flex-wrap gap-3 border-t border-forest/10 pt-7 dark:border-white/10">
               {type === 'about' && <><Link to="/explore" className="btn-primary"><Compass size={16} /> Start exploring</Link><Link to="/map" className="btn-ghost"><MapPin size={16} /> Open the map</Link></>}
-              {type === 'contact' && <><Link to="/about" className="btn-ghost"><Sparkles size={16} /> About LankaExplore</Link><Link to="/privacy" className="btn-ghost"><ShieldCheck size={16} /> Privacy Policy</Link></>}
+              {type === 'contact' && <><Link to="/about" className="btn-ghost"><Sparkles size={16} /> About Travelvo Sri Lanka</Link><Link to="/privacy" className="btn-ghost"><ShieldCheck size={16} /> Privacy Policy</Link></>}
               {type === 'privacy' && <><Link to="/terms" className="btn-ghost">Terms & Conditions</Link><Link to="/contact" className="btn-ghost"><Mail size={16} /> Contact us</Link></>}
               {type === 'terms' && <><Link to="/privacy" className="btn-ghost">Privacy Policy</Link><Link to="/contact" className="btn-ghost"><Mail size={16} /> Contact us</Link></>}
             </div>
@@ -89,7 +89,7 @@ export default function InfoPage({ type = 'about' }) {
 }
 
 export function NotFound() {
-  usePageMeta('Page not found', 'The page you were looking for could not be found on LankaExplore.');
+  usePageMeta('Page not found', 'The page you were looking for could not be found on Travelvo Sri Lanka.');
   return (
     <section className="relative flex min-h-[80svh] items-center overflow-hidden bg-forest-deep py-32 text-white">
       <img src="/images/destinations/ella.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />

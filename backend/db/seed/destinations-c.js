@@ -1,0 +1,78 @@
+// Wildlife, waterfalls and the east coast surf village.
+export const destinationsC = [
+  {
+    slug: 'yala', name: 'Yala National Park', category: 'wildlife-safari', district: 'hambantota',
+    tagline: 'Leopard country on the edge of the Indian Ocean',
+    short: 'Sri Lanka\'s best-known safari park, with dense leopard populations, elephants, sloth bears and coastal lagoons.',
+    description: 'Yala National Park covers a mosaic of dry-zone scrub, lagoons, riverine forest and Indian Ocean coastline in the south-east. Its Block 1 is famous for one of the highest leopard densities recorded anywhere. Elephants, sloth bears, crocodiles and hundreds of bird species share the same waterholes.',
+    history: 'The area was designated a wildlife sanctuary in 1900 and became a national park in 1938. It was one of the first national parks in Sri Lanka and remains central to conservation of the dry zone.',
+    culture: 'The park borders villages and ancient irrigation tanks, and many safari drivers and trackers come from nearby communities. Visiting with a registered guide supports local livelihoods and park conservation.',
+    attractions: ['Leopard sightings in Block 1', 'Elephant herds around the tanks', 'Coastal lagoons and birdlife', 'Sithulpawwa ancient rock temple nearby'],
+    things: ['Take a dawn or afternoon jeep safari with a registered operator', 'Look for leopards and sloth bears around waterholes', 'Photograph elephants along the park tracks', 'Visit the Sithulpawwa rock temple outside the park'],
+    bestTime: 'February to July is usually dry and gives the best wildlife viewing around waterholes. The park may close some blocks in the wet season.',
+    tips: ['Book a licensed jeep and tracker through your hotel or a registered operator.', 'Wear neutral colours and bring a hat, dust mask and water.', 'Never pressure your driver to leave the track or crowd an animal.'],
+    safety: 'Stay inside the vehicle at all times except at designated stops. Do not feed or call to animals. Park rules and block closures are enforced by wildlife officers.',
+    experiences: ['Wildlife', 'Adventure', 'Family', 'Photography'],
+    lat: 6.3728, lng: 81.5085, popularity: 92, featured: 1, hidden: 0
+  },
+  {
+    slug: 'udawalawe', name: 'Udawalawe National Park', category: 'wildlife-safari', district: 'ratnapura',
+    tagline: 'Elephants on the open plains',
+    short: 'A reliable place to see wild Asian elephants against open grassland and the Udawalawe reservoir.',
+    description: 'Udawalawe is open, scenic and one of the most dependable parks for elephant sightings in Sri Lanka. Herds gather around the reservoir and graze on the grasslands, making them easier to observe than in denser jungle. The park also shelters water buffalo, crocodiles, jackals and many birds.',
+    history: 'The park was created in 1972 to protect the catchment of the Udawalawe reservoir, built for irrigation and hydropower. It later became a refuge for elephants displaced by development in other parts of the dry zone.',
+    culture: 'The Elephant Transit Home near the park entrance cares for orphaned elephant calves before releasing them back into the wild. The reservoir remains vital for farming communities downstream.',
+    attractions: ['Elephant herds on the plains', 'Udawalawe Reservoir', 'Elephant Transit Home', 'Birdwatching around the wetlands'],
+    things: ['Take a morning or late-afternoon safari', 'Visit the Elephant Transit Home at a scheduled feeding time', 'Photograph elephants against the reservoir', 'Watch for eagles and water birds along the shore'],
+    bestTime: 'December to May is generally dry and good for game viewing. The park is open year-round.',
+    tips: ['The Transit Home has set visiting times; check locally and keep your distance.', 'A morning safari often has softer light and fewer vehicles.', 'Carry sun protection, as much of the route is open grassland.'],
+    safety: 'Keep inside the jeep and follow the tracker\'s instructions near elephants. Do not use flash around animals and never block a herd moving to water.',
+    experiences: ['Wildlife', 'Family', 'Adventure', 'Photography'],
+    lat: 6.4733, lng: 80.8889, popularity: 79, featured: 0, hidden: 0
+  },
+  {
+    slug: 'diyaluma-falls', name: 'Diyaluma Falls', category: 'waterfalls', district: 'badulla',
+    tagline: 'Sri Lanka\'s second-highest waterfall',
+    short: 'A 220-metre cascade near Koslanda with natural infinity pools above the main drop.',
+    description: 'Diyaluma Falls plunges about 220 metres down a rock face beside the A4 highway near Koslanda. A steep walk above the falls leads to a series of natural rock pools and streams that spill over the edge. It is a full-day adventure rather than a quick roadside stop.',
+    history: 'The falls are linked to local legend: Diyaluma is said to be the tears of a chief\'s daughter grieving for her lost love. The name and story are part of the Badulla hill-country oral tradition.',
+    culture: 'Local families run small cafés and guide services near the trailhead. The upper pools are a popular picnic spot for Sri Lankans on holidays.',
+    attractions: ['Main Diyaluma Falls', 'Upper natural pools', 'Viewpoint over the Koslanda valley', 'Roadside viewpoint on the A4'],
+    things: ['Hike to the upper pools with a local guide', 'Swim in the shallow rock pools above the falls', 'Photograph the main cascade from the highway viewpoint', 'Pack a picnic to enjoy at the top'],
+    bestTime: 'January to March for clearer trails. The falls are strongest after the north-east monsoon rains.',
+    tips: ['The upper trail is steep and can be slippery. Start early and allow three to four hours return.', 'There is no reliable mobile signal on the upper trail.', 'Entry and parking arrangements are managed locally; confirm current practice on arrival.'],
+    safety: 'Never swim near the lip of the main drop; the current and rock edges are dangerous. Avoid the upper trail in heavy rain or low cloud.',
+    experiences: ['Adventure', 'Nature', 'Photography', 'Budget'],
+    lat: 6.7363, lng: 81.0308, popularity: 72, featured: 0, hidden: 1
+  },
+  {
+    slug: 'ravana-falls', name: 'Ravana Falls', category: 'waterfalls', district: 'badulla',
+    tagline: 'A roadside cascade with a legendary past',
+    short: 'A wide, powerful waterfall near Ella, connected to the Ramayana story of Ravana and Sita.',
+    description: 'Ravana Falls drops in several tiers beside the road between Ella and Wellawaya. It is one of the easiest waterfalls to visit in the hill country, with a viewing area right by the road and a short path to the lower pools. After heavy rain the cascade is wide and dramatic.',
+    history: 'Local tradition identifies the cave behind the falls with the story of King Ravana and Sita from the Ramayana. The site is also known as Ravana Ella, and the nearby Ravana Cave is a separate pilgrimage and hiking spot.',
+    culture: 'The falls are a popular stop for families and pilgrims travelling between Ella and the south. Vendors sell tea, fruit and snacks near the viewing area.',
+    attractions: ['Main Ravana Falls cascade', 'Roadside viewpoint', 'Ravana Cave trail nearby', 'Lower rock pools'],
+    things: ['Stop for photos from the roadside viewing area', 'Cool off near the lower pools when the water is calm', 'Combine with the Ravana Cave walk', 'Visit after rain for the fullest cascade'],
+    bestTime: 'Year-round, though the flow is strongest during and just after the north-east monsoon.',
+    tips: ['It is a roadside attraction, so use designated parking and watch traffic.', 'Do not enter restricted areas or climb the wet rock face.', 'Weekday mornings are less crowded.'],
+    safety: 'Flash floods can arrive quickly in the hills. Stay out of the water during or after heavy rain, and never jump from the rocks.',
+    experiences: ['Nature', 'Family', 'Budget', 'Photography'],
+    lat: 6.8541, lng: 81.0458, popularity: 70, featured: 0, hidden: 0
+  },
+  {
+    slug: 'arugam-bay', name: 'Arugam Bay', category: 'beaches-coastal', district: 'ampara',
+    tagline: 'Right-hand point breaks and east-coast sun',
+    short: 'A laid-back surf village on the east coast, famous for its long right-hand point break and season-long sunshine.',
+    description: 'Arugam Bay is a crescent beach on Sri Lanka\'s east coast built around one of Asia\'s most celebrated right-hand point breaks. From May to October the town fills with surfers, while the lagoon, mangroves and nearby national parks offer quieter adventures. Beach cafés and surf shops line the main road.',
+    history: 'The bay was a small fishing and surfing village before international surfers popularised it in the 1970s. Tourism has grown gradually, with many businesses still locally owned.',
+    culture: 'Arugam Bay has a relaxed, multicultural surf culture alongside a predominantly Muslim local community. Respect local customs and dress modestly away from the beach.',
+    attractions: ['Main Point surf break', 'Arugam Bay beach', 'Pottuvil Lagoon', 'Kumana National Park nearby'],
+    things: ['Surf the Main Point or take a lesson', 'Take a boat trip on Pottuvil Lagoon', 'Safari in Kumana National Park', 'Watch sunset from Elephant Rock'],
+    bestTime: 'May to October is the east-coast season and the best time for surf.',
+    tips: ['The east coast is out of season during the south-west monsoon, so many businesses close from November to April.', 'Rent boards from reputable shops and check the fins and leash.', 'Bring enough cash; ATMs are limited.'],
+    safety: 'The point break has rocks and a strong current at size. Surf within your ability and watch for other riders. Lagoon boat trips need life jackets.',
+    experiences: ['Beach', 'Adventure', 'Budget', 'Couple'],
+    lat: 6.8404, lng: 81.8360, popularity: 80, featured: 0, hidden: 0
+  }
+];

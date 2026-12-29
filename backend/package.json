@@ -1,0 +1,18 @@
+{
+  "name": "lankaexplore-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js",
+    "test:api": "node scripts/smoke-api.mjs",
+    "rehash-admin": "node scripts/rehash-admin.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^8.0.0"
+  }
+}
